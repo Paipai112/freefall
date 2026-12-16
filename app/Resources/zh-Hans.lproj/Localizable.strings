@@ -525,3 +525,10 @@
 "to talk, in any app." = "即可在任意应用中说话。";
 "waited %.1f s for you" = "已等待你 %.1f 秒";
 "“Search the directory for Jev”" = "“在通讯录中搜索 Jev”";
+"%@ also switches the keyboard input source on this Mac. Pick another shortcut, for example %@." = "%@ 也用于切换输入法。请改用其他快捷键，例如 %@。";
+"Your talk shortcut is now %@. macOS uses %@ to switch the keyboard input source on this Mac. Change it in Settings > Shortcuts." = "说话快捷键已改为 %@。macOS 使用 %@ 切换输入法。可在“设置 > 快捷键”中修改。";
+"Gemini Live needs a Gemini API key in Settings > Models." = "实时模式需要 Gemini API 密钥。请在“设置 > 模型”中添加。";
+"OpenAI Realtime needs an OpenAI API key in Settings > Models." = "实时模式需要 OpenAI API 密钥。请在“设置 > 模型”中添加。";
+"Live disconnected. Check the live model, credentials and network." = "实时连接已断开，请检查实时模型、密钥和网络。";
+"Allow screen recording, then reconnect." = "尚未获得录屏权限。请授权后重新检查，必要时重启应用。";
+"Check access" = "检查权限";

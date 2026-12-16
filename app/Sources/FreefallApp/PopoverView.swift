@@ -16,7 +16,16 @@ struct PopoverView: View {
                 brainProblem(note).padding(.horizontal, 14).padding(.bottom, 10)
             }
             if state.status == .connected {
-                sending.padding(.horizontal, 14).padding(.bottom, 10)
+                if state.needsScreenPermission {
+                    HStack {
+                        Text(uiText("Allow screen recording, then reconnect."))
+                            .font(T.caption).fixedSize(horizontal: false, vertical: true)
+                        Spacer()
+                        Button(uiText("Check access")) { state.checkScreenPermission() }.buttonStyle(LinkButton())
+                    }.padding(.horizontal, 14).padding(.bottom, 10)
+                } else {
+                    sending.padding(.horizontal, 14).padding(.bottom, 10)
+                }
             }
             if let offer = state.modelOffer {
                 modelOffer(offer).padding(.horizontal, 14).padding(.bottom, 10)
@@ -203,8 +212,13 @@ struct PopoverView: View {
             Circle().fill(state.live ? P.canopy : P.ink3).frame(width: 6, height: 6)
             VStack(alignment: .leading, spacing: 1) {
                 Text(uiText("Live")).font(T.label).foregroundStyle(P.ink)
-                Text(state.live ? (state.liveDetail ?? uiText("Listening and watching")) : uiText("Talk while it watches and acts"))
-                    .font(T.caption).foregroundStyle(P.ink2).lineLimit(1)
+                if !state.live, let issue = state.liveProblem {
+                    Text(issue).font(T.caption).foregroundStyle(P.cutaway)
+                        .fixedSize(horizontal: false, vertical: true)
+                } else {
+                    Text(state.live ? (state.liveDetail ?? uiText("Listening and watching")) : uiText("Talk while it watches and acts"))
+                        .font(T.caption).foregroundStyle(P.ink2).lineLimit(1)
+                }
             }
             Spacer()
             Toggle("", isOn: Binding(get: { state.live }, set: { state.setLive($0) }))

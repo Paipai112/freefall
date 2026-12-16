@@ -317,6 +317,23 @@ final class AppState: ObservableObject {
     @Published var listening = false
     @Published var live = false
     @Published var liveDetail: String?
+    @Published var liveProblem: String?
+    @Published var needsScreenPermission = false
+
+    // Avoid triggering a ScreenCaptureKit prompt on every automatic reconnect.
+    // The user can request access explicitly from the popover or Privacy settings.
+    func configureCapture(_ config: inout SessionConfig, permitted: Bool) {
+        needsScreenPermission = disclosureAccepted && !quietSessions && !permitted
+        config.captureEnabled = disclosureAccepted && !quietSessions && permitted
+    }
+
+    func checkScreenPermission() {
+        if ScreenCapturer.hasPermission {
+            connect()
+        } else {
+            PermissionsModel.open("Privacy_ScreenCapture")
+        }
+    }
     /// The model that transcribes on this Mac (LocalSpeechModel id); "" = in the cloud.
     @Published var speechModel: String {
         didSet {
@@ -652,11 +669,13 @@ final class AppState: ObservableObject {
     private func endLiveWithoutSession() {
         guard live else { return }
         endLive(notify: false)
+        liveProblem = uiText("No brain to talk to: Live is off")
         overlay.model.showError(uiText("No brain to talk to: Live is off"))
     }
 
     /// A key or the model changed: restart the brain we started so it picks them up.
     func brainSettingsChanged() {
+        liveProblem = nil
         switch BrainLaunch.settingsChange(brainRunning: brain.running, sessionOpen: session != nil) {
         case .nothing:
             return
@@ -708,7 +727,7 @@ final class AppState: ObservableObject {
         cfg.targetApp = captureMode == .app ? sharedApp : nil  // Private mode: input and capture stay in that app
         cfg.confirmations = confirmRisky
         cfg.confirmCountdown = Double(countdown)
-        cfg.captureEnabled = disclosureAccepted
+        configureCapture(&cfg, permitted: ScreenCapturer.hasPermission)
         cfg.pointerTolerance = pointerTolerance
         cfg.capture.includeOwnWindows = letModelSeeFreefall
         overlay.setVisibleToCapture(letModelSeeFreefall)
@@ -767,13 +786,19 @@ final class AppState: ObservableObject {
             let lost = self.status == .connected || self.reconnectAttempt > 0
             self.status = .unreachable(why)
             self.failPending(why)
-            if self.live { self.endLive(notify: false) }
+            if self.live {
+                self.endLive(notify: false)
+                self.liveProblem = Self.liveFailure(nil)
+            }
             if lost { self.recover(after: why) }
         }
         s.events.liveState = { [weak self, weak s] l in
             guard let self, let s, self.session === s else { return }
             self.liveDetail = l.error ?? l.provider.map { "\($0.split(separator: ":").last ?? "") · \(Int((l.fps ?? 1).rounded())) fps" }
-            if !l.on && self.live { self.endLive(notify: false) }
+            if !l.on && self.live {
+                self.endLive(notify: false)
+                self.liveProblem = Self.liveFailure(l.error)
+            }
         }
         s.events.say = { [weak self] text in
             self?.demoSaid = text
@@ -875,16 +900,48 @@ final class AppState: ObservableObject {
 
     // MARK: - Live
 
+    static func liveFailure(_ error: String?) -> String {
+        let reason = error?.lowercased() ?? ""
+        if reason.contains("no gemini api key") || reason.contains("gemini_api_key") {
+            return uiText("Gemini Live needs a Gemini API key in Settings > Models.")
+        }
+        if reason.contains("no openai api key") || reason.contains("openai_api_key") {
+            return uiText("OpenAI Realtime needs an OpenAI API key in Settings > Models.")
+        }
+        return uiText("Live disconnected. Check the live model, credentials and network.")
+    }
+
+    // An external brain manages its own keys. Never assume it uses the Mac keychain.
+    func missingLiveKey(managed: Bool, environment: [String: String]) -> String? {
+        guard managed else { return nil }
+        let gemini = LiveProviders.forApp(liveProvider).lowercased().hasPrefix("gemini")
+        let account = gemini ? "GEMINI_API_KEY" : "OPENAI_API_KEY"
+        let names = gemini ? [account, "GOOGLE_API_KEY"] : [account]
+        guard !keyIsSaved(account), !names.contains(where: { environment[$0]?.isEmpty == false }) else { return nil }
+        return Self.liveFailure(account)
+    }
+
     /// Live on: the mic streams continuously to the live model, which watches
     /// the screen and acts through the same safety gate and modes.
     func setLive(_ on: Bool) {
+        liveProblem = nil
         if on == live { return }
         if !on { wantsLive = false; endLive(notify: true); return }
         // Live streams the mic to its model: refused while the voice stays on
         // this Mac (the brain refuses it too), before asking for any consent.
         if voiceKeptLocal || voiceStaysLocal {
             wantsLive = false
-            overlay.model.showError(uiText("Voice stays on this Mac: Live is off"))
+            liveProblem = uiText("Voice stays on this Mac: Live is off")
+            return
+        }
+        if let issue = missingLiveKey(managed: brain.running, environment: ProcessInfo.processInfo.environment) {
+            wantsLive = false
+            liveProblem = issue
+            return
+        }
+        if needsScreenPermission {
+            wantsLive = false
+            liveProblem = uiText("Allow screen recording, then reconnect.")
             return
         }
         // The Live model's company must be in what the user accepted; if it
@@ -904,7 +961,7 @@ final class AppState: ObservableObject {
         }
         mic.deviceID = chosenMicrophone
         do { try mic.start() } catch {
-            overlay.model.showError(uiText("Microphone unavailable"))
+            liveProblem = uiText("Microphone unavailable")
             return
         }
         live = true
