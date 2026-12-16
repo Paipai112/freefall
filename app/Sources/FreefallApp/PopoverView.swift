@@ -54,7 +54,7 @@ struct PopoverView: View {
         case .unreachable: return (uiText("Not reachable"), P.cutaway)
         case .connected:
             let s = state.menuBarActivity.displayLabel
-            return s == .idle ? (uiText("Ready"), P.landed) : (s.word, s.dot)
+            return s == .idle ? (uiText("Ready"), P.landed) : (uiText(s.word), s.dot)
         }
     }
 

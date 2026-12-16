@@ -43,6 +43,8 @@
 "Act" = "执行";
 "Action %@, %@, %@ seconds: think %@ milliseconds, act %@" = "操作 %@，%@，共 %@ 秒，思考 %@ 毫秒，执行 %@ 毫秒";
 "Acts in your apps while you keep working. Your pointer stays put." = "你可以继续工作，Freefall 会在后台操作应用，不移动你的指针。";
+"Add Anthropic key" = "添加 Anthropic 密钥";
+"Add Gemini key" = "添加 Gemini 密钥";
 "Add note" = "添加说明";
 "Agent" = "智能体";
 "Agree to what is sent first" = "请先同意发送所列数据";
@@ -59,6 +61,7 @@
 "Also stop with" = "其他停止快捷键";
 "An API key, kept in the Keychain, or a model running on this Mac" = "将 API 密钥保存在钥匙串中，或使用本机模型";
 "Answer" = "回答";
+"Anthropic lets only its own apps use a Claude plan. Add an Anthropic API key instead." = "Anthropic 仅允许自家应用使用 Claude 订阅。请添加 Anthropic API 密钥。";
 "App to share in Private mode" = "私密模式下共享的应用";
 "App to share" = "共享的应用";
 "App" = "应用";
@@ -90,6 +93,7 @@
 "Check" = "检查";
 "Checked with %@, then saved to the login Keychain, never to a file. Return does this." = "按回车键后，将向 %@ 验证密钥并保存到登录钥匙串，不写入文件。";
 "Checking for Updates…" = "正在检查更新…";
+"Checking for the Codex CLI" = "正在检查 Codex CLI";
 "Checking" = "正在验证";
 "Choose %@ for %@" = "选择“%1$@”作为%2$@";
 "Choose a running app" = "选择运行中的应用";
@@ -100,6 +104,11 @@
 "Closed" = "已收起";
 "Cloud speech to text: in use" = "正在使用云端语音识别";
 "Cloud" = "云端";
+"Codex CLI found but not signed in. Run codex login in Terminal." = "已找到 Codex CLI，但尚未登录。请在终端运行 codex login。";
+"Codex CLI found, signed in with ChatGPT." = "已找到 Codex CLI，已通过 ChatGPT 登录。";
+"Codex CLI found; could not tell if it is signed in." = "已找到 Codex CLI，无法确认登录状态。";
+"Codex CLI not found. Install it, then run codex login in Terminal." = "未找到 Codex CLI。安装后请在终端运行 codex login。";
+"Codex is signed in with an API key, not a ChatGPT plan. Run codex login and pick ChatGPT." = "Codex 使用 API 密钥登录。若要使用 ChatGPT 订阅，请运行 codex login 并选择 ChatGPT。";
 "Configure manually" = "手动配置";
 "Confirm / cancel" = "确认 / 取消";
 "Connected" = "已连接";
@@ -108,6 +117,7 @@
 "Copied" = "已复制";
 "Copy log" = "复制日志";
 "Copy" = "复制";
+"Could not check the key (no connection?). Save it anyway, or try again." = "无法验证密钥，请检查网络。可以直接保存或重试。";
 "Could not copy" = "复制失败";
 "Could not save to Keychain. Try again." = "无法存入钥匙串，请重试。";
 "Countdown" = "倒计时";
@@ -144,6 +154,7 @@
 "Earlier" = "更早";
 "Edit" = "编辑";
 "Enter a valid ws:// or wss:// address in Settings > Brain." = "请在“设置 > 模型”输入有效的 ws:// 或 wss:// 地址。";
+"Error" = "出错";
 "Esc twice always stops everything and cannot be changed. Shortcuts macOS already uses (Spotlight, screenshots, app switching and others) are refused." = "连按两次 Esc 始终停止所有操作，无法修改。不能使用 macOS 已占用的快捷键，如聚焦搜索、截屏和切换应用。";
 "Esc twice, always on" = "连按两次 Esc，始终有效";
 "Every note for this app is deleted. This cannot be undone." = "将删除该应用的所有说明，此操作无法撤销。";
@@ -162,6 +173,7 @@
 "Freefall %@ is downloaded and verified. Freefall quits and opens again." = "已下载并验证 Freefall %@。应用将退出并重新打开。";
 "Freefall %@'s brain did not start twice in a row. Going back restores the version you " = "Freefall %@ 的后台服务连续两次未能启动。回退会恢复";
 "Freefall can see, hear and act. Nothing more to do here." = "Freefall 已能查看屏幕、听取语音和执行操作。";
+"Freefall cannot use Antigravity yet. A Gemini API key works today." = "暂不支持 Antigravity，可使用 Gemini API 密钥。";
 "Freefall checks its signature before anything is installed." = "安装前 Freefall 会检查签名。";
 "Freefall command box" = "Freefall 命令框";
 "Freefall could not update" = "Freefall 更新失败";
@@ -192,6 +204,7 @@
 "Hold" = "按住";
 "How long a confirmation waits. If you don't choose Now, Freefall does not do it." = "等待确认的时长。未选择“立即执行”就不会执行。";
 "I understand" = "我已了解";
+"Idle" = "空闲";
 "In use" = "使用中";
 "Input mode" = "输入模式";
 "Insert did not run" = "未执行插入操作";
@@ -200,7 +213,7 @@
 "Inserting" = "正在插入";
 "Installing…" = "正在安装…";
 "Instant commands need no model: " = "即时指令无需模型：";
-"Instant: “scroll down”" = "即时指令：“scroll down”";
+"Instant: “scroll down”" = "即时：scroll down";
 "Instructions the model follows in one app only, such as how to sign emails in your mail app. An app's notes are sent only with requests while that app is the one Freefall works in or the one in front, never for other apps. They never turn confirmations off." = "仅在指定应用中遵循的指令，例如邮件签名方式。仅当 Freefall 正在操作该应用或该应用位于前台时才随请求发送。说明不会关闭操作确认。";
 "Interface language" = "界面语言";
 "It asks first before sends, deletes, purchases, payments and passwords." = "发送、删除、购买、付款和输入密码前会先征求确认。";
@@ -211,6 +224,8 @@
 "Keeps the defaults and goes to %@" = "保留默认设置并前往%@";
 "Kept on this Mac. A short summary goes with each request." = "保存在本机。每次请求会附带简短摘要。";
 "Kept only on this Mac in ~/.freefall/memory.json (readable by you alone). A short summary goes to the model you picked with each request, so it plans with your context. Nothing else leaves the Mac." = "仅保存在本机的 ~/.freefall/memory.json 中，只有你能读取。每次请求会向所选模型发送简短摘要，帮助模型结合上下文规划。不会发送其他记忆数据。";
+"Key accepted and saved, but the company says it is over its limit or out of credit." = "密钥已通过验证并保存，但服务商提示已超限或余额不足。";
+"Key checked and saved in the Keychain." = "密钥已验证并存入钥匙串。";
 "Key saved in Keychain" = "密钥已存入钥匙串";
 "Key saved, not verified" = "密钥已保存，尚未验证";
 "Key" = "密钥";
@@ -223,6 +238,7 @@
 "Let the model see Freefall" = "允许模型查看 Freefall";
 "Let the model see its drawings" = "允许模型查看自己的标注";
 "Listening and watching" = "正在收听并查看屏幕";
+"Listening" = "正在收听";
 "Live mode" = "实时模式";
 "Live" = "实时";
 "Local" = "本地";
@@ -306,6 +322,7 @@
 "Paste the key" = "粘贴密钥";
 "Paste your %@ key" = "粘贴你的 %@ 密钥";
 "Paste" = "粘贴";
+"Paused" = "已暂停";
 "Permissions" = "权限";
 "Pick a real model" = "选择可执行任务的模型";
 "Pick a speech model to keep your voice on this Mac. Answers appear written on screen." = "选择语音模型，让语音留在本机。回答将显示在屏幕上。";
@@ -374,6 +391,7 @@
 "Save without checking" = "直接保存";
 "Save" = "保存";
 "Saved in Keychain" = "已存入钥匙串";
+"Saved in the Keychain, not verified: your custom base URL could not confirm the key." = "已保存到钥匙串，尚未验证。自定义地址无法确认密钥是否有效。";
 "Saves the key to the login Keychain without asking %@" = "跳过 %@ 验证，将密钥保存到登录钥匙串";
 "Screen Recording" = "屏幕录制";
 "Scrolled" = "已滚动";
@@ -437,12 +455,14 @@
 "Test" = "测试";
 "The Demo model always runs as a dry run (or Guide): it plans and clicks nothing." = "演示模型只支持预演或引导，仅规划，不点击。";
 "The brain did not answer. Try again in a moment." = "服务未响应，请稍后再试。";
+"The company refused this key. Check it and paste it again." = "服务商拒绝了此密钥，请检查后重新粘贴。";
 "The dry run stopped before it finished." = "预演尚未完成就已停止。";
 "The language you speak. It goes to speech to text and tells the model how to read your request. Applies to the brain Freefall starts." = "用于语音转写，并帮助模型理解你的请求。仅适用于 Freefall 自动启动的后台服务。";
 "The microphone opens while you hold the talk keys, and stays open while Live is on. A chosen microphone that is unplugged falls back to the system default." = "按住说话快捷键时启用麦克风，实时模式下持续开启。拔出所选麦克风后将使用系统默认设备。";
 "The model id for %@. The default is fine." = "%@ 的模型 ID，可使用默认值。";
 "The smallest pointer move stops a task." = "指针稍有移动就会停止任务。";
 "Think" = "思考";
+"Thinking" = "思考中";
 "This Mac only" = "仅本机";
 "This is the Demo model. It is a scripted demo: it shows a plan and where it would act, but it never clicks or types. Pick a real model to get work done." = "当前为演示模型，只展示预设计划和操作位置，不会点击或输入。选择其他模型即可执行任务。";
 "Today" = "今天";
@@ -459,6 +479,7 @@
 "Understand speech with" = "识别方式";
 "Undo" = "撤销";
 "Use %@" = "使用 %@";
+"Use ChatGPT" = "使用 ChatGPT";
 "Use Private mode instead" = "改用私密模式";
 "Use cloud speech to text" = "使用云端语音识别";
 "Use my ChatGPT plan" = "使用我的 ChatGPT 订阅";
@@ -473,6 +494,7 @@
 "Voice" = "语音";
 "Waited %@ ms" = "已等待 %@ 毫秒";
 "Waited for you" = "等待你确认";
+"Waiting for you" = "等待确认";
 "Watch it search a practice app." = "看看它如何在模拟应用中搜索。";
 "What Freefall sends" = "Freefall 发送的内容";
 "What happened" = "执行情况";
@@ -482,8 +504,10 @@
 "What the model sees" = "模型可见的内容";
 "When nothing answers at a local brain URL, Freefall starts one with your model and keys." = "本机服务地址无响应时，Freefall 会使用你的模型和密钥启动服务。";
 "Whole screen" = "整个屏幕";
+"Working" = "执行中";
 "Yesterday" = "昨天";
 "You said: search the directory for Jev." = "你说：在通讯录中搜索 Jev。";
+"Your ChatGPT plan through the Codex CLI. No API key." = "通过 Codex CLI 使用你的 ChatGPT 订阅，无需 API 密钥。";
 "Your Mac restricts microphone access." = "这台 Mac 限制了麦克风访问。";
 "Your screen" = "你的屏幕";
 "Your screen, voice and app text stay on this Mac" = "屏幕、语音和应用文字保留在本机";

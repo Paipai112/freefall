@@ -137,7 +137,7 @@ extension OnboardingView {
                     Text(cli.accountName).font(.system(.body, weight: .semibold)).foregroundStyle(OB.ink)
                     Text(uiText("Signed in on this Mac")).font(.callout).foregroundStyle(OB.ink2)
                 }
-                Text(cli.cardLine).font(.callout).foregroundStyle(OB.ink2).fixedSize(horizontal: false, vertical: true)
+                Text(uiText(cli.cardLine)).font(.callout).foregroundStyle(OB.ink2).fixedSize(horizontal: false, vertical: true)
                 if case .provider(let name) = cli.route {
                     Text(dataLine(name)).font(.system(.callout, weight: .semibold)).foregroundStyle(OB.ink)
                 }
@@ -149,9 +149,9 @@ extension OnboardingView {
                     .font(.system(.callout, weight: .semibold)).foregroundStyle(OB.accentText).labelStyle(.titleAndIcon)
                     .obLabel(uiText("%@: selected", cli.accountName))
             } else {
-                Button(cli.buttonTitle) { use(cli) }
+                Button(uiText(cli.buttonTitle)) { use(cli) }
                     .buttonStyle(OBSecondaryButton())
-                    .obControl(cli.buttonTitle, hint: cli.cardLine)
+                    .obControl(uiText(cli.buttonTitle), hint: uiText(cli.cardLine))
             }
         }
         .padding(.horizontal, 12).padding(.vertical, 10)
@@ -192,7 +192,7 @@ extension OnboardingView {
                         Text(dataLine(state.provider)).font(.system(.callout, weight: .semibold)).foregroundStyle(OB.ink)
                     }
                     if !state.chatgptSignIn.usable, state.chatgptSignIn != .unchecked, state.chatgptSignIn != .missing {
-                        Label(uiText("ChatGPT plan: %@", state.chatgptSignIn.summary), systemImage: "info.circle")
+                        Label(uiText("ChatGPT plan: %@", uiText(state.chatgptSignIn.summary)), systemImage: "info.circle")
                             .font(.callout).foregroundStyle(OB.ink2).fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -228,10 +228,10 @@ extension OnboardingView {
             }
             if case .done(let verdict) = keyCheck {
                 HStack(spacing: 10) {
-                    Label(verdict.message, systemImage: verdict.saves ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
+                    Label(uiText(verdict.message), systemImage: verdict.saves ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
                         .font(.callout).foregroundStyle(verdict.saves ? OB.ok : OB.ink)
                         .fixedSize(horizontal: false, vertical: true)
-                        .obLabel(verdict.message)
+                        .obLabel(uiText(verdict.message))
                     if (verdict == .unreachable || verdict == .refused) && keyDraft.canSave {
                         Button(uiText("Save without checking")) {
                             saveKey()
