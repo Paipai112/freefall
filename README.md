@@ -68,6 +68,12 @@ text provider and defaults for the others. To test just one model, use
 `freefall doctor --ping --ping-spec gemini:YOUR_MODEL_ID`. A ping that returns no text within
 20 tokens is inconclusive about model access and appears as a failed check.
 
+## Interface language on macOS
+
+In **Settings → General → Interface language**, choose **System default**, **English**, or **简体中文**. Quit and reopen Freefall to apply the change. This setting leaves speech recognition, model responses and command syntax unchanged.
+
+在 **设置 → 通用 → 界面语言** 中选择 **系统默认**、**English** 或 **简体中文**，退出并重新打开 Freefall 后生效。此设置不会改变语音识别、模型回答或指令语法。
+
 ## How it works
 
 <p align="center">

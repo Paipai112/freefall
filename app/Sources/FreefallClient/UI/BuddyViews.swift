@@ -1,3 +1,4 @@
+import FreefallCore
 import SwiftUI
 
 /// The Drop: a circle (r 9, centre 16,16 in a 28 pt box) with a tangent point
@@ -164,7 +165,7 @@ public struct LabelPill: View {
                 .frame(width: 18, height: 18)
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Stop task")
+            .accessibilityLabel(uiText("Stop task"))
         }
         .padding(.leading, 10)
         .padding(.trailing, 4)
@@ -224,12 +225,12 @@ public struct ConfirmPill: View {
             }
             .frame(width: 22, height: 22)
             Text(summary).font(Theme.Typography.label).foregroundStyle(Theme.Palette.ink).lineLimit(1)
-            Text("in \(secs) s").font(Theme.Typography.callout.monospacedDigit()).foregroundStyle(Theme.Palette.ink2)
+            Text(uiText("in %@ s", secs)).font(Theme.Typography.callout.monospacedDigit()).foregroundStyle(Theme.Palette.ink2)
             Rectangle().fill(Theme.Palette.hairlineStrong).frame(width: 0.5, height: 18)
-            Button("Cancel", action: onCancel)
+            Button(uiText("Cancel"), action: onCancel)
                 .buttonStyle(PillTextButton(color: Theme.Palette.ink, filled: true))
                 .keyboardShortcut(.cancelAction)
-            Button("Now", action: onApprove)
+            Button(uiText("Now"), action: onApprove)
                 .buttonStyle(PillTextButton(color: Theme.Palette.canopy, filled: false))
                 .keyboardShortcut(.defaultAction)
         }
@@ -239,9 +240,9 @@ public struct ConfirmPill: View {
         .floatingSurface(Capsule(), material: .ultraThinMaterial)
         .fixedSize()
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("Freefall wants to \(summary.lowercased()) in \(secs) seconds")
-        .accessibilityAction(named: "Cancel", onCancel)
-        .accessibilityAction(named: "Do it now", onApprove)
+        .accessibilityLabel(uiText("Freefall wants to %@ in %@ seconds", summary.lowercased(), secs))
+        .accessibilityAction(named: uiText("Cancel"), onCancel)
+        .accessibilityAction(named: uiText("Do it now"), onApprove)
     }
 }
 

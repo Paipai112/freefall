@@ -1,3 +1,4 @@
+import FreefallCore
 import AppKit
 import FreefallClient
 import SwiftUI
@@ -183,7 +184,7 @@ struct OBChoiceCard: View {
                     Text(title).font(.system(.title3, weight: .semibold)).foregroundStyle(OB.ink)
                     Spacer(minLength: 4)
                     if selected {
-                        Label("Selected", systemImage: "checkmark.circle.fill")
+                        Label(uiText("Selected"), systemImage: "checkmark.circle.fill")
                             .font(.system(.callout, weight: .semibold)).foregroundStyle(OB.accentText)
                             .labelStyle(.titleAndIcon)
                     }
@@ -204,7 +205,7 @@ struct OBChoiceCard: View {
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
         .obControl(title, hint: [line, footnote].compactMap { $0 }.joined(separator: ". "),
-                   value: selected ? "Selected" : "Not selected")
+                   value: selected ? uiText("Selected") : uiText("Not selected"))
         .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
     }
 }
@@ -233,8 +234,8 @@ struct OBSegments<V: Hashable>: View {
                     .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)
-                .obControl("\(label): \(o.title)", hint: "Choose \(o.title) for \(label.lowercased())",
-                           value: on ? "Selected" : "Not selected")
+                .obControl(uiText("%@: %@", label, o.title), hint: uiText("Choose %@ for %@", o.title, label.lowercased()),
+                           value: on ? uiText("Selected") : uiText("Not selected"))
                 .accessibilityAddTraits(on ? [.isButton, .isSelected] : .isButton)
             }
         }
@@ -260,7 +261,7 @@ struct OBSwitch: View {
                     }
                 }
                 Spacer(minLength: 8)
-                Text(isOn ? "On" : "Off").font(.system(.callout, weight: .semibold)).foregroundStyle(OB.ink2)
+                Text(isOn ? uiText("On") : uiText("Off")).font(.system(.callout, weight: .semibold)).foregroundStyle(OB.ink2)
                 ZStack(alignment: isOn ? .trailing : .leading) {
                     Capsule().fill(isOn ? OB.action : OB.line).frame(width: 38, height: 22)
                     Circle().fill(.white).frame(width: 18, height: 18).padding(2)
@@ -271,7 +272,7 @@ struct OBSwitch: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
-        .obControl(title, hint: hint, value: isOn ? "On" : "Off")
+        .obControl(title, hint: hint, value: isOn ? uiText("On") : uiText("Off"))
         .accessibilityAddTraits(.isButton)
     }
 }
@@ -279,8 +280,8 @@ struct OBSwitch: View {
 /// "On" with a check, or "Off" with an empty circle.
 struct OBStatusTag: View {
     let on: Bool
-    var onText = "On"
-    var offText = "Off"
+    var onText = uiText("On")
+    var offText = uiText("Off")
     var body: some View {
         HStack(spacing: 5) {
             Image(systemName: on ? "checkmark.circle.fill" : "circle").font(.system(size: 13, weight: .semibold))
